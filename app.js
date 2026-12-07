@@ -77,7 +77,7 @@ function openCheckout(){
 }
 $("#checkoutForm").addEventListener("submit",e=>{e.preventDefault();const orderNo="QS"+Date.now().toString().slice(-7);closeOverlays();cart=[];save();renderCart();e.target.reset();toast(`Demo order ${orderNo} placed successfully!`);});
 $("#accountForm").addEventListener("submit",e=>{e.preventDefault();closeOverlays();toast("Demo sign-in form submitted. Connect authentication for real accounts.");e.target.reset();});
-$$("#searchForm").addEventListener("submit",e=>{e.preventDefault();searchTerm=$("#searchInput").value.trim();$("#searchSuggestions").hidden=true;currentFilter="all";visibleCount=PRODUCTS.length;$(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));renderProducts();$("#products").scrollIntoView({behavior:"smooth"});});
+$("#searchForm").addEventListener("submit",e=>{e.preventDefault();searchTerm=$("#searchInput").value.trim();$("#searchSuggestions").hidden=true;currentFilter="all";visibleCount=PRODUCTS.length;$(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));renderProducts();$("#products").scrollIntoView({behavior:"smooth"});});
 function renderSearchSuggestions(){
  const host=$("#searchSuggestions"), q=$("#searchInput").value.trim().toLocaleLowerCase();
  if(!q){host.hidden=true;host.innerHTML="";return;}
