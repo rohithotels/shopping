@@ -2,8 +2,7 @@ const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 const money = n => "₹" + Number(n).toLocaleString("en-IN");
 const categoryData = [
- ["Electronics","🎧","#eeeaff"],["Fashion","👜","#fff0e8"],["Grocery","🥑","#eaf7ed"],["Medicines","💊","#e9f4ff"],
- ["Beauty","🧴","#fff0f5"],["Home & Kitchen","☕","#fff5df"],["Books & Stationery","📚","#f0edff"],["Sports","🏃","#e7f7f4"],["Toys & Baby Care","🧸","#fff0e5"]
+ ["Men's Wear","👔","#eaf0ff"],["Women's Wear","👗","#fff0f5"],["Footwear","👟","#fff1e7"],["Bags","👜","#f3edff"],["Watches","⌚","#eaf7f0"],["Accessories","🕶️","#fff5df"]
 ];
 let cart = JSON.parse(localStorage.getItem("qs-cart") || "[]");
 let wishlist = JSON.parse(localStorage.getItem("qs-wishlist") || "[]");
@@ -37,19 +36,19 @@ function renderProducts(){
  <div class="product-info"><span class="product-category">${p.category}</span><h3>${language==="hi"?p.hi:p.name}</h3><div class="rating">★ ${p.rating} <span>(${p.reviews} reviews)</span></div><div class="product-bottom"><div><span class="price">${money(p.price)}</span><span class="old-price">${money(p.old)}</span></div><button class="add-btn" data-add="${p.id}" aria-label="Add ${p.name} to cart"><span class="add-icon">+</span><span class="add-label">Add to Cart</span></button></div></div></article>`).join("");
  $("#emptyState").hidden=shown.length>0;
  $("#loadMore").style.display=list.length>visibleCount?"inline-flex":"none";
- $$("#productGrid [data-add]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();addToCart(+b.dataset.add)}));
+ $$("#productGrid [data-add]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();openQuickView(+b.dataset.add)}));
  $$("#productGrid [data-wish]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();toggleWish(+b.dataset.wish)}));
  $$("#productGrid [data-view]").forEach(el=>el.addEventListener("click",()=>openQuickView(+el.dataset.view)));
 }
 function setFilter(f){currentFilter=f;visibleCount=8;$$(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));renderProducts();$("#products").scrollIntoView({behavior:"smooth"});}
-function addToCart(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;if(p.prescription){openQuickView(id);toast("A valid prescription is required for this medicine.");return;}const found=cart.find(x=>x.id===id);found?found.qty++:cart.push({id,qty:1});save();renderCart();toast("Added to your cart");}
+function addToCart(id,size=""){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;const found=cart.find(x=>x.id===id&&(x.size||"")===size);found?found.qty++:cart.push({id,qty:1,size});save();renderCart();toast("Added to your cart");}
 function toggleWish(id){wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];save();renderProducts();renderWishlist();toast(wishlist.includes(id)?"Saved to wishlist":"Removed from wishlist");}
 function panel(which){closeOverlays();$("#overlay").classList.add("open");$("#"+which).classList.add("open");}
 function closeOverlays(){ $$(".side-panel,.modal").forEach(x=>x.classList.remove("open"));$("#overlay").classList.remove("open");}
 function renderCart(){
  const host=$("#cartItems");
  if(!cart.length){host.innerHTML='<div class="empty-cart"><span>🛍️</span><h3>Your cart is waiting</h3><p>Add a few things you love.</p></div>';$("#cartFooter").innerHTML="";return;}
- host.innerHTML=cart.map(item=>{const p=PRODUCTS.find(x=>x.id===item.id);return `<div class="cart-line"><img src="${p.image}" alt=""><div><h4>${p.name}</h4><strong>${money(p.price)}</strong><div class="qty-control"><button data-qty="${p.id}" data-change="-1">−</button><span>${item.qty}</span><button data-qty="${p.id}" data-change="1">+</button></div></div><button class="remove-item" data-remove="${p.id}" aria-label="Remove">×</button></div>`}).join("");
+ host.innerHTML=cart.map(item=>{const p=PRODUCTS.find(x=>x.id===item.id);return `<div class="cart-line"><img src="${p.image}" alt=""><div><h4>${p.name}</h4><strong>${money(p.price)}</strong>${item.size?`<small>Size: ${item.size}</small>`:""}<div class="qty-control"><button data-qty="${p.id}" data-change="-1">−</button><span>${item.qty}</span><button data-qty="${p.id}" data-change="1">+</button></div></div><button class="remove-item" data-remove="${p.id}" aria-label="Remove">×</button></div>`}).join("");
  const subtotal=cart.reduce((s,x)=>s+PRODUCTS.find(p=>p.id===x.id).price*x.qty,0);
  $("#cartFooter").innerHTML=`<div class="subtotal-row"><span>Subtotal</span><b>${money(subtotal)}</b></div><div class="subtotal-row"><span>Delivery</span><b>${subtotal>=499?"FREE":money(49)}</b></div><p>Shipping and taxes are calculated at checkout.</p><button class="btn btn-primary full-width" id="checkoutBtn">Continue to checkout →</button>`;
  $$("[data-qty]").forEach(b=>b.addEventListener("click",()=>changeQty(+b.dataset.qty,+b.dataset.change)));
@@ -61,18 +60,22 @@ function renderWishlist(){const host=$("#wishlistItems");host.innerHTML=wishlist
  $$("[data-wish-add]").forEach(b=>b.addEventListener("click",()=>addToCart(+b.dataset.wishAdd)));
  $$("[data-wish-remove]").forEach(b=>b.addEventListener("click",()=>toggleWish(+b.dataset.wishRemove)));
 }
-function openQuickView(id){const p=PRODUCTS.find(x=>x.id===id);$("#quickViewContent").innerHTML=`<div class="quick-view"><img src="${p.image}" alt="${p.name}"><div><span class="product-category">${p.category}</span><h2>${language==="hi"?p.hi:p.name}</h2><div class="rating">★ ${p.rating} <span>(${p.reviews} reviews)</span></div><div class="price">${money(p.price)} <span class="old-price">${money(p.old)}</span></div><p>${p.description}</p>${p.prescription?'<div class="prescription-box"><label><b>Prescription required</b></label><p>Upload a valid prescription at checkout. This demo does not transmit or securely store medical documents.</p></div>':''}<button class="btn btn-primary" id="quickAdd">${p.prescription?"Continue with prescription":"Add to cart"} →</button></div></div>`;
- $("#quickAdd").addEventListener("click",()=>{if(p.prescription){closeOverlays();if(!cart.some(x=>x.id===id))cart.push({id,qty:1});save();renderCart();openCheckout();}else{addToCart(id);closeOverlays();}});openModal("quickViewModal");}
+function openQuickView(id){
+ const p=PRODUCTS.find(x=>x.id===id);
+ const sizeHtml=p.sizes?'<label for="productSize"><b>Select size</b></label><select id="productSize" required><option value="">Choose a size</option>'+p.sizes.map(s=>'<option value="'+s+'">'+s+'</option>').join("")+'</select>':"";
+ $("#quickViewContent").innerHTML='<div class="quick-view"><img src="'+p.image+'" alt="'+p.name+'"><div><span class="product-category">'+p.category+'</span><h2>'+(language==="hi"?p.hi:p.name)+'</h2><div class="rating">★ '+p.rating+' <span>('+p.reviews+' reviews)</span></div><div class="price">'+money(p.price)+' <span class="old-price">'+money(p.old)+'</span></div><p>'+p.description+'</p>'+sizeHtml+'<button class="btn btn-primary" id="quickAdd">Add to cart →</button></div></div>';
+ $("#quickAdd").addEventListener("click",()=>{const size=p.sizes?$("#productSize").value:"";if(p.sizes&&!size){toast("Please select a size");return;}addToCart(id,size);closeOverlays();});
+ openModal("quickViewModal");
+}
 function openModal(id){closeOverlays();$("#overlay").classList.add("open");$("#"+id).classList.add("open");}
 function openCheckout(){
  if(!cart.length){toast("Your cart is empty");return;}
  const subtotal=cart.reduce((s,x)=>s+PRODUCTS.find(p=>p.id===x.id).price*x.qty,0);
  $("#checkoutSummary").innerHTML=`<div class="subtotal-row"><span>${cart.reduce((a,x)=>a+x.qty,0)} items</span><b>${money(subtotal+(subtotal>=499?0:49))}</b></div>`;
- const prescriptionItems=cart.filter(x=>PRODUCTS.find(p=>p.id===x.id).prescription);
- $("#prescriptionArea").innerHTML=prescriptionItems.length?`<div class="prescription-box"><label for="prescriptionFile"><b>Prescription upload required</b></label><p>Please upload a valid prescription for: ${prescriptionItems.map(x=>PRODUCTS.find(p=>p.id===x.id).name).join(", ")}.</p><input id="prescriptionFile" type="file" accept=".jpg,.jpeg,.png,.pdf" required></div>`:"";
+ $("#prescriptionArea").innerHTML="";
  openModal("checkoutModal");
 }
-$("#checkoutForm").addEventListener("submit",e=>{e.preventDefault();const prescriptionItems=cart.filter(x=>PRODUCTS.find(p=>p.id===x.id).prescription);const file=$("#prescriptionFile");if(prescriptionItems.length&&(!file||!file.files.length)){toast("Please upload the required prescription");return;}const orderNo="QS"+Date.now().toString().slice(-7);closeOverlays();cart=[];save();renderCart();e.target.reset();toast(`Demo order ${orderNo} placed successfully!`);});
+$("#checkoutForm").addEventListener("submit",e=>{e.preventDefault();const orderNo="QS"+Date.now().toString().slice(-7);closeOverlays();cart=[];save();renderCart();e.target.reset();toast(`Demo order ${orderNo} placed successfully!`);});
 $("#accountForm").addEventListener("submit",e=>{e.preventDefault();closeOverlays();toast("Demo sign-in form submitted. Connect authentication for real accounts.");e.target.reset();});
 $("#searchForm").addEventListener("submit",e=>{e.preventDefault();searchTerm=$("#searchInput").value.trim();currentFilter="all";visibleCount=PRODUCTS.length;$$(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));renderProducts();$("#products").scrollIntoView({behavior:"smooth"});});
 $("#searchInput").addEventListener("input",()=>{searchTerm=$("#searchInput").value.trim();visibleCount=PRODUCTS.length;renderProducts();});
