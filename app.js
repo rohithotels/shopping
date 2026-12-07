@@ -13,7 +13,7 @@ function updateCounts(){ $("#cartCount").textContent=cart.reduce((a,x)=>a+x.qty,
 function renderCategories(){
  $("#categoryGrid").innerHTML=categoryData.map(([name,emoji,bg])=>`<button class="category-card" data-category="${name}"><span class="category-visual" style="background:${bg}">${emoji}</span><b>${name}</b><small>${PRODUCTS.filter(p=>p.category===name).length} products</small></button>`).join("");
  $("#searchCategory").innerHTML='<option value="all">All categories</option>'+categoryData.map(([n])=>`<option>${n}</option>`).join("");
- $$$(".category-card").forEach(b=>b.addEventListener("click",()=>setFilter(b.dataset.category)));
+ $(".category-card").forEach(b=>b.addEventListener("click",()=>setFilter(b.dataset.category)));
 }
 function filteredProducts(){
  let list=PRODUCTS.filter(p=>{
@@ -36,29 +36,29 @@ function renderProducts(){
  <div class="product-info"><span class="product-category">${p.category}</span><h3>${language==="hi"?p.hi:p.name}</h3><div class="rating">★ ${p.rating} <span>(${p.reviews} reviews)</span></div><div class="product-bottom"><div><span class="price">${money(p.price)}</span><span class="old-price">${money(p.old)}</span></div><button class="add-btn" data-add="${p.id}" aria-label="Add ${p.name} to cart"><span class="add-icon">+</span><span class="add-label">Add to Cart</span></button></div></div></article>`).join("");
  $("#emptyState").hidden=shown.length>0;
  $("#loadMore").style.display=list.length>visibleCount?"inline-flex":"none";
- $$$("#productGrid [data-add]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();openQuickView(+b.dataset.add)}));
- $$$("#productGrid [data-wish]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();toggleWish(+b.dataset.wish)}));
- $$$("#productGrid [data-view]").forEach(el=>el.addEventListener("click",()=>openQuickView(+el.dataset.view)));
+ $("#productGrid [data-add]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();openQuickView(+b.dataset.add)}));
+ $("#productGrid [data-wish]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();toggleWish(+b.dataset.wish)}));
+ $("#productGrid [data-view]").forEach(el=>el.addEventListener("click",()=>openQuickView(+el.dataset.view)));
 }
-function setFilter(f){currentFilter=f;visibleCount=8;$$$(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));renderProducts();$("#products").scrollIntoView({behavior:"smooth"});}
+function setFilter(f){currentFilter=f;visibleCount=8;$(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));renderProducts();$("#products").scrollIntoView({behavior:"smooth"});}
 function addToCart(id,size=""){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;const found=cart.find(x=>x.id===id&&(x.size||"")===size);found?found.qty++:cart.push({id,qty:1,size});save();renderCart();toast("Added to your cart");}
 function toggleWish(id){wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];save();renderProducts();renderWishlist();toast(wishlist.includes(id)?"Saved to wishlist":"Removed from wishlist");}
 function panel(which){closeOverlays();$("#overlay").classList.add("open");$("#"+which).classList.add("open");}
-function closeOverlays(){ $$$(".side-panel,.modal").forEach(x=>x.classList.remove("open"));$("#overlay").classList.remove("open");}
+function closeOverlays(){ $(".side-panel,.modal").forEach(x=>x.classList.remove("open"));$("#overlay").classList.remove("open");}
 function renderCart(){
  const host=$("#cartItems");
  if(!cart.length){host.innerHTML='<div class="empty-cart"><span>🛍️</span><h3>Your cart is waiting</h3><p>Add a few things you love.</p></div>';$("#cartFooter").innerHTML="";return;}
  host.innerHTML=cart.map(item=>{const p=PRODUCTS.find(x=>x.id===item.id);return `<div class="cart-line"><img src="${p.image}" alt=""><div><h4>${p.name}</h4><strong>${money(p.price)}</strong>${item.size?`<small>Size: ${item.size}</small>`:""}<div class="qty-control"><button data-qty="${p.id}" data-change="-1">−</button><span>${item.qty}</span><button data-qty="${p.id}" data-change="1">+</button></div></div><button class="remove-item" data-remove="${p.id}" aria-label="Remove">×</button></div>`}).join("");
  const subtotal=cart.reduce((s,x)=>s+PRODUCTS.find(p=>p.id===x.id).price*x.qty,0);
  $("#cartFooter").innerHTML=`<div class="subtotal-row"><span>Subtotal</span><b>${money(subtotal)}</b></div><div class="subtotal-row"><span>Delivery</span><b>${subtotal>=499?"FREE":money(49)}</b></div><p>Shipping and taxes are calculated at checkout.</p><button class="btn btn-primary full-width" id="checkoutBtn">Continue to checkout →</button>`;
- $$$("[data-qty]").forEach(b=>b.addEventListener("click",()=>changeQty(+b.dataset.qty,+b.dataset.change)));
- $$$("[data-remove]").forEach(b=>b.addEventListener("click",()=>{cart=cart.filter(x=>x.id!==+b.dataset.remove);save();renderCart()}));
+ $("[data-qty]").forEach(b=>b.addEventListener("click",()=>changeQty(+b.dataset.qty,+b.dataset.change)));
+ $("[data-remove]").forEach(b=>b.addEventListener("click",()=>{cart=cart.filter(x=>x.id!==+b.dataset.remove);save();renderCart()}));
  $("#checkoutBtn").addEventListener("click",openCheckout);
 }
 function changeQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);save();renderCart();}
 function renderWishlist(){const host=$("#wishlistItems");host.innerHTML=wishlist.length?wishlist.map(id=>{const p=PRODUCTS.find(x=>x.id===id);return `<div class="cart-line"><img src="${p.image}" alt=""><div><h4>${p.name}</h4><strong>${money(p.price)}</strong><div class="qty-control"><button data-wish-add="${p.id}">Add to cart</button></div></div><button class="remove-item" data-wish-remove="${p.id}">×</button></div>`}).join(""):'<div class="empty-cart"><span>♡</span><h3>No saved products yet</h3><p>Tap the heart on a product to save it here.</p></div>';
- $$$("[data-wish-add]").forEach(b=>b.addEventListener("click",()=>openQuickView(+b.dataset.wishAdd)));
- $$$("[data-wish-remove]").forEach(b=>b.addEventListener("click",()=>toggleWish(+b.dataset.wishRemove)));
+ $("[data-wish-add]").forEach(b=>b.addEventListener("click",()=>openQuickView(+b.dataset.wishAdd)));
+ $("[data-wish-remove]").forEach(b=>b.addEventListener("click",()=>toggleWish(+b.dataset.wishRemove)));
 }
 function openQuickView(id){
  const p=PRODUCTS.find(x=>x.id===id);
@@ -96,7 +96,7 @@ $("#cartBtn").addEventListener("click",()=>{renderCart();panel("cartPanel")});
 $("#wishlistBtn").addEventListener("click",()=>{renderWishlist();panel("wishlistPanel")});
 $("#accountBtn").addEventListener("click",()=>openModal("accountModal"));
 $("#overlay").addEventListener("click",closeOverlays);
-$$$("[data-close]").forEach(b=>b.addEventListener("click",closeOverlays));
+$("[data-close]").forEach(b=>b.addEventListener("click",closeOverlays));
 $("#mobileMenu").addEventListener("click",()=>$("#categoryNav").classList.toggle("mobile-open"));
 $$("[data-category-link]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.categoryLink)));
 $("#mobileCartBtn").addEventListener("click",()=>{renderCart();panel("cartPanel")});
