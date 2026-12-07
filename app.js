@@ -77,7 +77,7 @@ function openCheckout(){
 }
 $("#checkoutForm").addEventListener("submit",e=>{e.preventDefault();const orderNo="QS"+Date.now().toString().slice(-7);closeOverlays();cart=[];save();renderCart();e.target.reset();toast(`Demo order ${orderNo} placed successfully!`);});
 $("#accountForm").addEventListener("submit",e=>{e.preventDefault();closeOverlays();toast("Demo sign-in form submitted. Connect authentication for real accounts.");e.target.reset();});
-$("#searchForm").addEventListener("submit",e=>{e.preventDefault();searchTerm=$("#searchInput").value.trim();$("#searchSuggestions").hidden=true;currentFilter="all";visibleCount=PRODUCTS.length;$(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));renderProducts();$("#products").scrollIntoView({behavior:"smooth"});});
+$("#searchForm").addEventListener("submit",e=>{e.preventDefault();searchTerm=$("#searchInput").value.trim();$("#searchSuggestions").hidden=true;currentFilter="all";visibleCount=PRODUCTS.length;$$(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));renderProducts();$("#products").scrollIntoView({behavior:"smooth"});});
 function renderSearchSuggestions(){
  const host=$("#searchSuggestions"), q=$("#searchInput").value.trim().toLocaleLowerCase();
  if(!q){host.hidden=true;host.innerHTML="";return;}
@@ -98,7 +98,7 @@ $("#accountBtn").addEventListener("click",()=>openModal("accountModal"));
 $("#overlay").addEventListener("click",closeOverlays);
 $$$("[data-close]").forEach(b=>b.addEventListener("click",closeOverlays));
 $("#mobileMenu").addEventListener("click",()=>$("#categoryNav").classList.toggle("mobile-open"));
-$("[data-category-link]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.categoryLink)));
+$$("[data-category-link]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.categoryLink)));
 $("#mobileCartBtn").addEventListener("click",()=>{renderCart();panel("cartPanel")});
 $("#mobileWishlistBtn").addEventListener("click",()=>{renderWishlist();panel("wishlistPanel")});
 $("#mobileSearchBtn").addEventListener("click",()=>{$("#searchInput").focus();window.scrollTo({top:0,behavior:"smooth"})});
