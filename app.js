@@ -34,7 +34,7 @@ function renderProducts(){
  const list=filteredProducts(), shown=list.slice(0,visibleCount);
  $("#productGrid").innerHTML=shown.map(p=>`<article class="product-card">
  <div class="product-image-wrap" data-view="${p.id}"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/600x500/f2f3f7/7a8190?text=Quick+Shopping'"><span class="product-tag">${p.tag}</span><button class="wish-heart ${wishlist.includes(p.id)?"active":""}" data-wish="${p.id}" aria-label="Add to wishlist">${wishlist.includes(p.id)?"♥":"♡"}</button></div>
- <div class="product-info"><span class="product-category">${p.category}</span><h3>${language==="hi"?p.hi:p.name}</h3><div class="rating">★ ${p.rating} <span>(${p.reviews} reviews)</span></div><div class="product-bottom"><div><span class="price">${money(p.price)}</span><span class="old-price">${money(p.old)}</span></div><button class="add-btn" data-add="${p.id}" aria-label="Add ${p.name} to cart">+</button></div></div></article>`).join("");
+ <div class="product-info"><span class="product-category">${p.category}</span><h3>${language==="hi"?p.hi:p.name}</h3><div class="rating">★ ${p.rating} <span>(${p.reviews} reviews)</span></div><div class="product-bottom"><div><span class="price">${money(p.price)}</span><span class="old-price">${money(p.old)}</span></div><button class="add-btn" data-add="${p.id}" aria-label="Add ${p.name} to cart"><span class="add-icon">+</span><span class="add-label">Add to Cart</span></button></div></div></article>`).join("");
  $("#emptyState").hidden=shown.length>0;
  $("#loadMore").style.display=list.length>visibleCount?"inline-flex":"none";
  $$("#productGrid [data-add]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();addToCart(+b.dataset.add)}));
