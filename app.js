@@ -4,10 +4,10 @@ const money = n => "₹" + Number(n).toLocaleString("en-IN");
 const categoryData = [
  ["Men's Wear","👔","#eaf0ff"],["Women's Wear","👗","#fff0f5"],["Footwear","👟","#fff1e7"],["Bags","👜","#f3edff"],["Watches","⌚","#eaf7f0"],["Accessories","🕶️","#fff5df"]
 ];
-let cart = JSON.parse(localStorage.getItem("qs-cart") || "[]");
-let wishlist = JSON.parse(localStorage.getItem("qs-wishlist") || "[]");
+let cart = JSON.parse(localStorage.getItem("qs-fashion-cart") || "[]");
+let wishlist = JSON.parse(localStorage.getItem("qs-fashion-wishlist") || "[]");
 let currentFilter = "all", searchTerm = "", visibleCount = 8, language = "en", currentCheckoutPrescription = null;
-const save = () => { localStorage.setItem("qs-cart",JSON.stringify(cart)); localStorage.setItem("qs-wishlist",JSON.stringify(wishlist)); updateCounts(); };
+const save = () => { localStorage.setItem("qs-fashion-cart",JSON.stringify(cart)); localStorage.setItem("qs-fashion-wishlist",JSON.stringify(wishlist)); updateCounts(); };
 const toast = msg => { const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast.timer); toast.timer=setTimeout(()=>t.classList.remove("show"),2300); };
 function updateCounts(){ $("#cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0); $("#wishCount").textContent=wishlist.length; $("#cartPanelCount").textContent=`(${cart.reduce((a,x)=>a+x.qty,0)})`; }
 function renderCategories(){
@@ -57,7 +57,7 @@ function renderCart(){
 }
 function changeQty(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);save();renderCart();}
 function renderWishlist(){const host=$("#wishlistItems");host.innerHTML=wishlist.length?wishlist.map(id=>{const p=PRODUCTS.find(x=>x.id===id);return `<div class="cart-line"><img src="${p.image}" alt=""><div><h4>${p.name}</h4><strong>${money(p.price)}</strong><div class="qty-control"><button data-wish-add="${p.id}">Add to cart</button></div></div><button class="remove-item" data-wish-remove="${p.id}">×</button></div>`}).join(""):'<div class="empty-cart"><span>♡</span><h3>No saved products yet</h3><p>Tap the heart on a product to save it here.</p></div>';
- $$("[data-wish-add]").forEach(b=>b.addEventListener("click",()=>addToCart(+b.dataset.wishAdd)));
+ $$("[data-wish-add]").forEach(b=>b.addEventListener("click",()=>openQuickView(+b.dataset.wishAdd)));
  $$("[data-wish-remove]").forEach(b=>b.addEventListener("click",()=>toggleWish(+b.dataset.wishRemove)));
 }
 function openQuickView(id){
