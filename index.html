@@ -22,6 +22,7 @@
         <input id="searchInput" type="search" placeholder="Search for products, brands and more..." autocomplete="off" />
         <select id="searchCategory" aria-label="Search category"><option value="all">All categories</option></select>
         <button type="submit">Search</button>
+        <div class="search-suggestions" id="searchSuggestions" role="listbox" hidden></div>
       </form>
       <div class="header-actions">
         <button class="language-btn" id="languageToggle" aria-label="Switch language">हिंदी</button>
@@ -34,10 +35,10 @@
       <div class="container nav-inner">
         <a href="#categories" class="nav-all">☷ <span data-en="All categories" data-hi="सभी श्रेणियाँ">All categories</span></a>
         <a href="#products" data-en="Best Sellers" data-hi="बेस्ट सेलर">Best Sellers</a>
-        <a href="#deals" data-en="Today's Deals" data-hi="आज के ऑफर">Today's Deals</a>
+        <a href="#deals" class="nav-sale" data-en="Today's Deals" data-hi="आज के ऑफर">⚡ Today's Deals</a>
         <a href="#products" data-en="New Arrivals" data-hi="नए उत्पाद">New Arrivals</a>
-        <a href="#products" data-en="Men" data-hi="पुरुष">Men</a>
-        <a href="#products" data-en="Women" data-hi="महिलाएँ">Women</a>
+        <div class="nav-dropdown"><a href="#products" data-en="Men" data-hi="पुरुष">Men <span>⌄</span></a><div class="mega-menu"><div><b>Clothing</b><a href="#products" data-category-link="Men's Wear">T-shirts & Shirts</a><a href="#products" data-category-link="Men's Wear">Jeans & Trousers</a><a href="#products" data-category-link="Men's Wear">Ethnic wear</a></div><div><b>Footwear</b><a href="#products" data-category-link="Footwear">Sneakers</a><a href="#products" data-category-link="Footwear">Casual shoes</a><a href="#products" data-category-link="Footwear">Formal shoes</a></div><div class="mega-feature"><span>THE EVERYDAY EDIT</span><strong>Fresh looks.<br>Fresh energy.</strong><a href="#products">Explore men’s styles →</a></div></div></div>
+        <div class="nav-dropdown"><a href="#products" data-en="Women" data-hi="महिलाएँ">Women <span>⌄</span></a><div class="mega-menu"><div><b>Clothing</b><a href="#products" data-category-link="Women's Wear">Dresses & Tops</a><a href="#products" data-category-link="Women's Wear">Ethnic wear</a><a href="#products" data-category-link="Women's Wear">Everyday wear</a></div><div><b>Complete the look</b><a href="#products" data-category-link="Footwear">Footwear</a><a href="#products" data-category-link="Bags">Handbags</a><a href="#products" data-category-link="Accessories">Accessories</a></div><div class="mega-feature women-feature"><span>YOUR STYLE, YOUR RULES</span><strong>Make it<br>memorable.</strong><a href="#products">Explore women’s styles →</a></div></div></div>
         <a href="#products" data-en="Shoes" data-hi="जूते">Shoes</a>
         <a href="#footer" data-en="Customer Service" data-hi="ग्राहक सेवा">Customer Service</a>
       </div>
@@ -102,6 +103,8 @@
 
     <section class="newsletter container"><div><span class="eyebrow">GOOD THINGS IN YOUR INBOX</span><h2>Get the inside scoop.</h2><p>Sign up for new arrivals, special offers and a little shopping inspiration.</p></div><form id="newsletterForm"><label class="sr-only" for="newsletterEmail">Email address</label><input id="newsletterEmail" type="email" placeholder="Enter your email address" required><button class="btn btn-primary" type="submit">Subscribe <span>→</span></button><small id="newsletterMessage">No spam. Just the good stuff.</small></form></section>
   </main>
+
+  <nav class="mobile-bottom-nav" aria-label="Quick links"><a href="#" class="mobile-nav-active"><span>⌂</span><small>Home</small></a><a href="#categories"><span>▦</span><small>Categories</small></a><button id="mobileSearchBtn"><span>⌕</span><small>Search</small></button><button id="mobileWishlistBtn"><span>♡</span><small>Wishlist</small></button><button id="mobileCartBtn"><span>🛒</span><small>Cart</small></button></nav>
 
   <footer id="footer">
     <div class="footer-main container">
