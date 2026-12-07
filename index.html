@@ -91,6 +91,55 @@
       <div class="center"><button class="btn btn-outline" id="loadMore">Explore more products <span>→</span></button></div>
     </section>
 
+
+    <section class="tryon-section container" id="tryon">
+      <div class="tryon-heading"><div><span class="eyebrow">YOUR VIRTUAL FITTING ROOM</span><h2>Try the look before you shop</h2><p>Choose a mannequin, mix your outfit and preview it from every side.</p></div><span class="tryon-pill">✦ INTERACTIVE STYLE STUDIO</span></div>
+      <div class="tryon-layout">
+        <div class="tryon-stage">
+          <div class="stage-topline"><span><i></i> LIVE MANNEQUIN PREVIEW</span><span id="tryonAngleLabel">FRONT VIEW</span></div>
+          <div class="mannequin-scene" id="mannequinScene">
+            <div class="scene-glow"></div><div class="scene-floor"></div>
+            <svg class="mannequin-svg" id="mannequinSvg" viewBox="0 0 320 520" role="img" aria-label="Illustrated mannequin wearing your selected outfit">
+              <g class="avatar-body">
+                <circle class="skin" cx="160" cy="61" r="34"/>
+                <path class="skin" d="M145 91 L175 91 L180 113 L140 113 Z"/>
+                <path class="skin arm arm-left" d="M125 119 Q105 120 99 148 L79 244 Q76 260 88 263 Q99 266 104 250 L130 163 Z"/>
+                <path class="skin arm arm-right" d="M195 119 Q215 120 221 148 L241 244 Q244 260 232 263 Q221 266 216 250 L190 163 Z"/>
+                <path class="body-base" d="M130 108 Q160 98 190 108 L210 136 L198 250 L190 300 L130 300 L122 250 L110 136 Z"/>
+                <path class="skin leg leg-left" d="M132 286 L158 286 L153 441 L145 485 Q140 498 126 494 Q118 490 124 475 L128 437 Z"/>
+                <path class="skin leg leg-right" d="M162 286 L188 286 L192 437 L196 475 Q202 490 194 494 Q180 498 175 485 L167 441 Z"/>
+                <path class="shoe shoe-left" d="M124 477 Q139 483 146 478 L151 493 Q145 504 113 502 Q108 495 124 477Z"/>
+                <path class="shoe shoe-right" d="M176 478 Q190 483 196 477 L207 493 Q211 501 179 502 Q171 495 176 478Z"/>
+              </g>
+              <g class="outfit-layer">
+                <path id="mannequinTop" class="garment-top" d="M130 111 Q145 102 160 106 Q175 102 190 111 L207 137 L190 166 L181 151 L185 257 L135 257 L139 151 L130 166 L113 137 Z"/>
+                <path id="mannequinBottom" class="garment-bottom" d="M132 253 L188 253 L190 300 L183 437 L164 437 L160 314 L156 437 L137 437 L130 300 Z"/>
+                <path id="mannequinShoes" class="garment-shoes" d="M124 477 Q139 483 146 478 L151 493 Q145 504 113 502 Q108 495 124 477Z M176 478 Q190 483 196 477 L207 493 Q211 501 179 502 Q171 495 176 478Z"/>
+              </g>
+              <g class="avatar-back"><path d="M132 111 Q160 99 188 111 L207 137 L190 166 L181 151 L185 257 L135 257 L139 151 L130 166 L113 137Z" fill="#9aa9bd" opacity=".2"/></g>
+            </svg>
+            <div class="stage-caption" id="tryonCaption">Your outfit will appear here</div>
+          </div>
+          <div class="camera-controls"><button type="button" class="camera-btn active" data-angle="front">Front</button><button type="button" class="camera-btn" data-angle="side">Side</button><button type="button" class="camera-btn" data-angle="back">Back</button><button type="button" class="walk-btn" id="walkToggle">▶ Walk preview</button></div>
+          <p class="tryon-disclaimer">Illustrative mannequin preview. It does not predict exact garment fit or body measurements.</p>
+        </div>
+        <div class="tryon-controls">
+          <div class="tryon-step"><span>01</span><div><h3>Choose your mannequin</h3><p>Select a display style for your outfit.</p></div></div>
+          <div class="mannequin-options" role="group" aria-label="Choose mannequin">
+            <button type="button" class="mannequin-choice active" data-mannequin="classic"><span class="mini-mannequin">♙</span><b>Classic</b><small>Standard</small></button>
+            <button type="button" class="mannequin-choice" data-mannequin="feminine"><span class="mini-mannequin">♙</span><b>Feminine</b><small>Curved form</small></button>
+            <button type="button" class="mannequin-choice" data-mannequin="athletic"><span class="mini-mannequin">♙</span><b>Athletic</b><small>Broad form</small></button>
+          </div>
+          <div class="tryon-step"><span>02</span><div><h3>Build your outfit</h3><p>Pick clothes from the Quick Shopping collection.</p></div></div>
+          <label class="tryon-field">Top / dress<select id="tryonTop"></select></label>
+          <label class="tryon-field">Bottom wear<select id="tryonBottom"></select></label>
+          <label class="tryon-field">Footwear<select id="tryonShoes"></select></label>
+          <div class="tryon-selected" id="tryonSelected">Select items to create your look.</div>
+          <button type="button" class="btn btn-primary tryon-add" id="tryonAdd">Add selected outfit to cart <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
     <section class="feature-row container">
       <div class="feature-card feature-fashion"><div><span class="eyebrow">STYLE THAT SPEAKS</span><h3>Your new<br>favourite fit.</h3><a href="#products">Shop women’s style ↗</a></div><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Women’s fashion collection"></div>
       <div class="feature-card feature-tech"><div><span class="eyebrow">LEVEL UP YOUR TECH</span><h3>Step out<br>in style.</h3><a href="#products">Shop footwear ↗</a></div><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=700&q=85" alt="Sneaker collection"></div>
