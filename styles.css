@@ -93,3 +93,65 @@ body{background:#fff}
  body{padding-bottom:76px}
  .search-suggestions{top:calc(100% + 5px)}
 }
+
+
+/* Theme 5: Navy & Electric Blue */
+:root{
+  --ink:#14213d;--dark:#14213d;--purple:#287bff;
+  --navy:#14213d;--electric:#287bff;--pale-blue:#dceaff;
+  --line:#dce4f0;--soft:#f4f8ff;
+}
+body{color:#14213d}
+.announcement{background:linear-gradient(90deg,#14213d,#1d3f75 55%,#287bff)}
+.announcement a{color:#dceaff}
+.brand-mark{background:linear-gradient(135deg,#287bff,#14213d);color:#fff;box-shadow:0 5px 14px #287bff35}
+.brand-gold{color:#287bff}
+.search-bar:focus-within{border-color:#287bff;box-shadow:0 0 0 3px #287bff18}
+.search-bar button,.add-btn{background:#14213d;color:#fff}
+.search-bar button:hover,.add-btn:hover{background:#287bff}
+.nav-inner>a:hover,.nav-dropdown>a:hover,.mega-menu a:hover{color:#287bff}
+.nav-inner .nav-all{color:#287bff}
+.nav-inner .nav-sale{color:#14213d;background:#dceaff}
+.mega-menu{border-color:#dceaff}
+.mega-menu b{color:#14213d}
+.mega-feature{background:linear-gradient(135deg,#dceaff,#f2f7ff)}
+.mega-feature span,.mega-feature>a{color:#287bff}
+.mega-feature strong{color:#14213d}
+.women-feature{background:linear-gradient(135deg,#dceaff,#eef4ff)}
+.women-feature span,.women-feature>a{color:#287bff}
+.search-suggestions{border-color:#dceaff}
+.search-suggestions button:hover{background:#f2f7ff}
+.search-suggestions button>span:last-child{color:#287bff}
+.hero{background:radial-gradient(circle at 80% 45%,#fff 0,#edf4ff 36%,transparent 62%),linear-gradient(115deg,#dceaff 0%,#f1f6ff 57%,#fff 100%)}
+.hero .eyebrow{color:#287bff}
+.hero .eyebrow span{background:#287bff}
+.hero h1 em{color:#287bff}
+.btn-primary{background:#287bff;color:#fff}
+.btn-primary:hover{background:#14213d}
+.text-link,.view-link{color:#287bff}
+.hero-glow{background:linear-gradient(135deg,#c6ddff,#eaf2ff)}
+.hero-discount{background:#287bff;color:#fff}
+.hero-discount strong{color:#fff}
+.floating-note>span,.benefit-icon,.why-grid>div>span{background:#dceaff;color:#287bff}
+.category-card:hover{border-color:#9fc5ff}
+.category-visual{background:#edf4ff!important}
+.deal-banner{background:linear-gradient(105deg,#14213d,#1b3764 62%,#287bff)}
+.deal-kicker{color:#dceaff}
+.deal-stats strong{color:#dceaff}
+.filter-chip.active,.filter-chip:hover{background:#14213d;border-color:#14213d}
+.product-category{color:#287bff}
+.product-card:hover{border-color:#b8d4ff}
+.add-btn:hover{background:#287bff}
+.feature-card{background:#edf4ff}
+.feature-tech{background:#dceaff}
+.feature-card a{color:#287bff}
+.newsletter{background:#f2f7ff;border-color:#dceaff}
+.newsletter input:focus{outline:2px solid #287bff}
+.footer-brand .brand-gold{color:#8dbaff}
+.count{background:#287bff;color:#fff}
+.mobile-bottom-nav .mobile-nav-active{color:#287bff}
+.mobile-bottom-nav{border-color:#dceaff}
+.toast{background:#14213d}
+@media(max-width:700px){
+ .mobile-bottom-nav .mobile-nav-active{color:#287bff}
+}
