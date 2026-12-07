@@ -98,7 +98,7 @@ $("#accountBtn").addEventListener("click",()=>openModal("accountModal"));
 $("#overlay").addEventListener("click",closeOverlays);
 $$("[data-close]").forEach(b=>b.addEventListener("click",closeOverlays));
 $("#mobileMenu").addEventListener("click",()=>$("#categoryNav").classList.toggle("mobile-open"));
-$("[data-category-link]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.categoryLink)));
+$ $("[data-category-link]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.categoryLink)));
 $("#mobileCartBtn").addEventListener("click",()=>{renderCart();panel("cartPanel")});
 $("#mobileWishlistBtn").addEventListener("click",()=>{renderWishlist();panel("wishlistPanel")});
 $("#mobileSearchBtn").addEventListener("click",()=>{$("#searchInput").focus();window.scrollTo({top:0,behavior:"smooth"})});
