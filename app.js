@@ -77,8 +77,16 @@ function openCheckout(){
 }
 $("#checkoutForm").addEventListener("submit",e=>{e.preventDefault();const orderNo="QS"+Date.now().toString().slice(-7);closeOverlays();cart=[];save();renderCart();e.target.reset();toast(`Demo order ${orderNo} placed successfully!`);});
 $("#accountForm").addEventListener("submit",e=>{e.preventDefault();closeOverlays();toast("Demo sign-in form submitted. Connect authentication for real accounts.");e.target.reset();});
-$("#searchForm").addEventListener("submit",e=>{e.preventDefault();searchTerm=$("#searchInput").value.trim();currentFilter="all";visibleCount=PRODUCTS.length;$$(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));renderProducts();$("#products").scrollIntoView({behavior:"smooth"});});
-$("#searchInput").addEventListener("input",()=>{searchTerm=$("#searchInput").value.trim();visibleCount=PRODUCTS.length;renderProducts();});
+$("#searchForm").addEventListener("submit",e=>{e.preventDefault();searchTerm=$("#searchInput").value.trim();$("#searchSuggestions").hidden=true;currentFilter="all";visibleCount=PRODUCTS.length;$(".filter-chip").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));renderProducts();$("#products").scrollIntoView({behavior:"smooth"});});
+function renderSearchSuggestions(){
+ const host=$("#searchSuggestions"), q=$("#searchInput").value.trim().toLocaleLowerCase();
+ if(!q){host.hidden=true;host.innerHTML="";return;}
+ const matches=PRODUCTS.filter(p=>[p.name,p.hi,p.category].join(" ").toLocaleLowerCase().includes(q)).slice(0,5);
+ host.innerHTML=matches.length?matches.map(p=>`<button type="button" role="option" data-suggest="${p.id}"><img src="${p.image}" alt=""><span><b>${language==="hi"?p.hi:p.name}</b><small>${p.category} · ${money(p.price)}</small></span><span>↗</span></button>`).join(""):'<p class="suggest-empty">No matching styles found</p>';
+ host.hidden=false;
+ host.querySelectorAll("[data-suggest]").forEach(b=>b.addEventListener("click",()=>{const p=PRODUCTS.find(x=>x.id===+b.dataset.suggest);$("#searchInput").value=language==="hi"?p.hi:p.name;searchTerm=$("#searchInput").value;host.hidden=true;currentFilter="all";visibleCount=PRODUCTS.length;renderProducts();$("#products").scrollIntoView({behavior:"smooth"});}));
+}
+$("#searchInput").addEventListener("input",()=>{searchTerm=$("#searchInput").value.trim();visibleCount=PRODUCTS.length;renderProducts();renderSearchSuggestions();});
 $("#searchCategory").addEventListener("change",renderProducts);
 $("#sortSelect").addEventListener("change",renderProducts);
 $("#filterRow").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(b)setFilter(b.dataset.filter);});
@@ -90,6 +98,11 @@ $("#accountBtn").addEventListener("click",()=>openModal("accountModal"));
 $("#overlay").addEventListener("click",closeOverlays);
 $$("[data-close]").forEach(b=>b.addEventListener("click",closeOverlays));
 $("#mobileMenu").addEventListener("click",()=>$("#categoryNav").classList.toggle("mobile-open"));
+$("[data-category-link]").forEach(a=>a.addEventListener("click",()=>setFilter(a.dataset.categoryLink)));
+$("#mobileCartBtn").addEventListener("click",()=>{renderCart();panel("cartPanel")});
+$("#mobileWishlistBtn").addEventListener("click",()=>{renderWishlist();panel("wishlistPanel")});
+$("#mobileSearchBtn").addEventListener("click",()=>{$("#searchInput").focus();window.scrollTo({top:0,behavior:"smooth"})});
+document.addEventListener("click",e=>{if(!e.target.closest("#searchForm"))$("#searchSuggestions").hidden=true;});
 $("#newsletterForm").addEventListener("submit",e=>{e.preventDefault();$("#newsletterMessage").textContent="Thanks for subscribing! (Demo only)";e.target.reset();});
 $("#languageToggle").addEventListener("click",()=>{language=language==="en"?"hi":"en";$("#languageToggle").textContent=language==="en"?"हिंदी":"English";$$("[data-en]").forEach(el=>el.textContent=el.dataset[language]);$("#searchInput").placeholder=language==="en"?"Search for products, brands and more...":"उत्पाद, ब्रांड और बहुत कुछ खोजें...";renderProducts();});
 $("#year").textContent=new Date().getFullYear();
