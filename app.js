@@ -105,5 +105,52 @@ $("#mobileSearchBtn").addEventListener("click",()=>{$("#searchInput").focus();wi
 document.addEventListener("click",e=>{if(!e.target.closest("#searchForm"))$("#searchSuggestions").hidden=true;});
 $("#newsletterForm").addEventListener("submit",e=>{e.preventDefault();$("#newsletterMessage").textContent="Thanks for subscribing! (Demo only)";e.target.reset();});
 $("#languageToggle").addEventListener("click",()=>{language=language==="en"?"hi":"en";$("#languageToggle").textContent=language==="en"?"हिंदी":"English";$$("[data-en]").forEach(el=>el.textContent=el.dataset[language]);$("#searchInput").placeholder=language==="en"?"Search for products, brands and more...":"उत्पाद, ब्रांड और बहुत कुछ खोजें...";renderProducts();});
+
+/* Virtual mannequin studio — visual outfit preview */
+(()=>{
+ const topItems=PRODUCTS.filter(p=>p.category==="Men's Wear"||p.category==="Women's Wear").filter(p=>/shirt|t-shirt|top|dress|jacket|sweater|polo/i.test(p.name));
+ const bottomItems=PRODUCTS.filter(p=>/jeans|trouser/i.test(p.name));
+ const shoeItems=PRODUCTS.filter(p=>p.category==="Footwear");
+ const fillSelect=(id,items,placeholder)=>{const el=$("#"+id);el.innerHTML='<option value="">'+placeholder+'</option>'+items.map(p=>'<option value="'+p.id+'">'+p.name+' · '+money(p.price)+'</option>').join("");};
+ fillSelect("tryonTop",topItems,"Choose a top or dress");
+ fillSelect("tryonBottom",bottomItems,"Choose bottoms");
+ fillSelect("tryonShoes",shoeItems,"Choose footwear");
+ const selected={top:null,bottom:null,shoes:null};
+ const colorFor=p=>{const colors=["#287bff","#e66b86","#d6a34d","#526b57","#7656c8","#263b59","#b56e48"];return colors[(p.id*3)%colors.length];};
+ const updateOutfit=()=>{
+  selected.top=topItems.find(p=>p.id===+$("#tryonTop").value)||null;
+  selected.bottom=bottomItems.find(p=>p.id===+$("#tryonBottom").value)||null;
+  selected.shoes=shoeItems.find(p=>p.id===+$("#tryonShoes").value)||null;
+  $("#mannequinTop").style.fill=selected.top?colorFor(selected.top):"#287bff";
+  $("#mannequinBottom").style.fill=selected.bottom?colorFor(selected.bottom):"#263b59";
+  $("#mannequinShoes").style.fill=selected.shoes?colorFor(selected.shoes):"#14213d";
+  const labels=[selected.top,selected.bottom,selected.shoes].filter(Boolean).map(p=>p.name);
+  $("#tryonSelected").textContent=labels.length?labels.join(" · "):"Select items to create your look.";
+  $("#tryonCaption").textContent=labels.length?labels.join("  •  "):"Your outfit will appear here";
+ };
+ ["tryonTop","tryonBottom","tryonShoes"].forEach(id=>$("#"+id).addEventListener("change",updateOutfit));
+ $("[data-mannequin]").forEach(b=>b.addEventListener("click",()=>{
+  $("[data-mannequin]").forEach(x=>x.classList.toggle("active",x===b));
+  $("#mannequinScene").dataset.mannequin=b.dataset.mannequin;
+ }));
+ $("[data-angle]").forEach(b=>b.addEventListener("click",()=>{
+  $("[data-angle]").forEach(x=>x.classList.toggle("active",x===b));
+  const angle=b.dataset.angle,scene=$("#mannequinScene");
+  scene.dataset.angle=angle;
+  $("#tryonAngleLabel").textContent=angle.toUpperCase()+" VIEW";
+ }));
+ $("#walkToggle").addEventListener("click",()=>{
+  const scene=$("#mannequinScene"),active=scene.classList.toggle("walking");
+  $("#walkToggle").textContent=active?"Ⅱ Pause walk":"▶ Walk preview";
+ });
+ $("#tryonAdd").addEventListener("click",()=>{
+  const items=Object.values(selected).filter(Boolean);
+  if(!items.length){toast("Choose at least one clothing item first");return;}
+  items.forEach(p=>addToCart(p.id,p.sizes?p.sizes[0]:""));
+  toast(items.length+" outfit item(s) added to cart");
+ });
+ updateOutfit();
+})();
+
 $("#year").textContent=new Date().getFullYear();
 renderCategories();renderProducts();renderCart();renderWishlist();updateCounts();
