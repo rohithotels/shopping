@@ -104,7 +104,7 @@ $("#mobileWishlistBtn").addEventListener("click",()=>{renderWishlist();panel("wi
 $("#mobileSearchBtn").addEventListener("click",()=>{$("#searchInput").focus();window.scrollTo({top:0,behavior:"smooth"})});
 document.addEventListener("click",e=>{if(!e.target.closest("#searchForm"))$("#searchSuggestions").hidden=true;});
 $("#newsletterForm").addEventListener("submit",e=>{e.preventDefault();$("#newsletterMessage").textContent="Thanks for subscribing! (Demo only)";e.target.reset();});
-$$("#languageToggle").addEventListener("click",()=>{language=language==="en"?"hi":"en";$("#languageToggle").textContent=language==="en"?"हिंदी":"English";$$("[data-en]").forEach(el=>el.textContent=el.dataset[language]);$("#searchInput").placeholder=language==="en"?"Search for products, brands and more...":"उत्पाद, ब्रांड और बहुत कुछ खोजें...";renderProducts();});
+$("#languageToggle").addEventListener("click",()=>{language=language==="en"?"hi":"en";$("#languageToggle").textContent=language==="en"?"हिंदी":"English";$$("[data-en]").forEach(el=>el.textContent=el.dataset[language]);$("#searchInput").placeholder=language==="en"?"Search for products, brands and more...":"उत्पाद, ब्रांड और बहुत कुछ खोजें...";renderProducts();});
 
 /* Virtual mannequin studio — visual outfit preview */
 (()=>{
